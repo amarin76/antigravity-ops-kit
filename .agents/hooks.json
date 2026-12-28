@@ -1,0 +1,37 @@
+{
+  "em-dash-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./check_no_em_dash.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "zero-leak-production-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./check_client_leak.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./stop_quality_gate.py",
+        "timeout": 30
+      }
+    ]
+  }
+}
